@@ -1,0 +1,47 @@
+name: Problem report
+description: Something did not convert, slice or print the way you expected.
+title: "Problem: "
+labels: ["problem"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Say what you did, what you expected, and what you got instead. Include the exact words of any message you saw.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Platewright Studio version
+      description: Shown in Help (F1) and in the conversion report.
+    validations:
+      required: true
+  - type: input
+    id: printer
+    attributes:
+      label: Printer and nozzle you converted for
+      description: For example "Flashforge Creator 5 Pro, 0.4 mm".
+    validations:
+      required: true
+  - type: input
+    id: slicer
+    attributes:
+      label: Slicer and its version
+      description: For example "Flash Studio 1.7.23" or "Snapmaker Orca 2.4.2".
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Where the project came from
+      description: A link to the model page helps. Please do not attach a model that is not yours to share.
+    validations:
+      required: false
+  - type: textarea
+    id: report
+    attributes:
+      label: Conversion report or log
+      description: If you can, attach the ".conversion.html" report saved beside the project, or paste the text from "Copy details".
+    validations:
+      required: false

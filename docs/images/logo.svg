@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" width="144" height="144" role="img" aria-label="Platewright Studio">
+  <rect width="36" height="36" rx="9" fill="#0d7f9f"/>
+  <path fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"
+        d="M8 24h5V10h8a5 5 0 0 1 0 10h-4v-6h4a1.4 1.4 0 1 1 0 2.8h-4M8 28h9v-4m4 0c5 0 8-3.4 8-8"/>
+</svg>

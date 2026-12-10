@@ -1,0 +1,26 @@
+name: Idea or request
+description: Suggest a feature, a printer or a slicer to support, or a change to how something works.
+title: "Idea: "
+labels: ["idea"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like Platewright Studio to do?
+      description: Describe it in your own words. A rough idea is fine.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: What are you trying to get done?
+      description: The problem behind the idea helps more than the idea itself. What do you do today, and where does it go wrong or take too long?
+    validations:
+      required: false
+  - type: input
+    id: printer
+    attributes:
+      label: Your printer and slicer
+      description: For example "Flashforge AD5X with Flash Studio" or "Snapmaker U1 with Snapmaker Orca".
+    validations:
+      required: false
