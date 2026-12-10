@@ -22,7 +22,7 @@
 ![The Platewright Studio Workbench with a model prepared for the Flashforge Creator 5 Pro](docs/images/workbench.png)
 
 > [!NOTE]
-> Platewright Studio is still in development and there is no public download yet. The first installer will be posted on the [Releases](https://github.com/OnQuill/Platewright-Studio/releases) page. Until then, this page is here to show what it does and to collect [ideas and feedback](#ideas-and-feedback).
+> **Platewright Studio is free.** [Download the installer](https://github.com/OnQuill/Platewright-Studio/releases/latest) from the Releases page. It is new, and it has not yet been tested on other people's PCs or printers, so [ideas and problem reports](#ideas-and-feedback) are very welcome.
 
 ## Why it exists
 
@@ -130,7 +130,7 @@ These results are from the developer's PC, with Snapmaker Orca 2.4.2 and Flash S
 - **A 31-color model.** It uses four spools and 27 mixed shades. It sliced to 146 layers on the Snapmaker U1, the Creator 5 Pro and the AD5X.
 - **A 30-color model with a purge tower.** With the tower moved to fit, it sliced to 873 layers on the U1 and the Creator 5 Pro. All 12,528 sampled paint points in the two outputs matched the source.
 - **Spool changes on the AD5X.** A six-color striped project was planned, converted and sliced, and the slice confirmed the two planned pauses.
-- **Automated tests.** Version 3.0.1 passes 273 of them.
+- **Automated tests.** Version 3.1.0 passes 316 of them.
 
 It has not yet been tested on other people's PCs or printers. That is what the first release is for.
 
@@ -149,9 +149,17 @@ Projects are converted and sliced on your own PC. Nothing is uploaded.
 
 ## Download
 
-Not available yet. The first installer will appear on the [Releases](https://github.com/OnQuill/Platewright-Studio/releases) page.
+**[Download the latest installer](https://github.com/OnQuill/Platewright-Studio/releases/latest).** On that page, choose the file named `Platewright-Studio-Setup` followed by the version number. Platewright Studio is free.
 
-To hear about it, choose **Watch → Custom → Releases** at the top of this page.
+1. Run the installer. It installs for your Windows account only and does not ask for administrator rights.
+2. Windows may show a blue **Windows protected your PC** window, because the installer is not code-signed yet. Choose **More info**, then **Run anyway**.
+3. Open **Platewright Studio** from the Start menu.
+
+- **Updates.** Once a day Platewright Studio asks this project's Releases page whether a newer version exists, and offers it in the sidebar. Nothing is downloaded or installed until you choose **Update now**. The check sends nothing about you, your PC or your projects, and you can turn it off in Preferences.
+- **Removing it.** Use **Installed apps** in Windows Settings. Your library and settings are kept unless you tick the box to remove them. Your 3MF files are never touched.
+- **Smart App Control.** A PC with Windows Smart App Control turned on blocks installers that are not code-signed, and this one is not yet.
+
+To hear about new versions, choose **Watch → Custom → Releases** at the top of this page.
 
 ## Ideas and feedback
 
