@@ -1,7 +1,7 @@
 name: Idea or request
 description: Suggest a feature, a printer or a slicer to support, or a change to how something works.
 title: "Idea: "
-labels: ["idea"]
+labels: ["enhancement"]
 body:
   - type: textarea
     id: idea
