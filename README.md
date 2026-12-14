@@ -12,8 +12,8 @@
 </p>
 
 <p align="center">
-  <strong><a href="https://github.com/OnQuill/Platewright-Studio/releases/download/v3.2.1/Platewright-Studio-Setup-3.2.1.exe">Download 3.2.1 for Windows</a></strong> ·
-  <a href="https://github.com/OnQuill/Platewright-Studio/releases/tag/v3.2.1">Release notes</a> ·
+  <strong><a href="https://github.com/OnQuill/Platewright-Studio/releases/download/v3.2.2/Platewright-Studio-Setup-3.2.2.exe">Download 3.2.2 for Windows</a></strong> ·
+  <a href="https://github.com/OnQuill/Platewright-Studio/releases/tag/v3.2.2">Release notes</a> ·
   <a href="#works-with">Supported printers</a> ·
   <a href="#download">Install or update</a> ·
   <a href="#ideas-and-feedback">Get help</a>
@@ -23,7 +23,9 @@
 
 **Platewright Studio is free.** Conversion and slicing run on your PC. For the four-color vase above, Flash Studio produced 370 layers for the Creator 5 Pro. All 11 checks passed.
 
-**New since 3.1.0** — Go straight to 3.2.1 for [surface painting and color fitting](#color-tools), [printer profiles and tuning](#printer-setup), [comparisons and G-code export](#check-the-result) and [Shared Setups](#shared-setups).
+**Version 3.2.2 is a bug-fix update.** It corrects spool assignments, speed limits after manual edits, and cases where Save, Compare or Batch could use an earlier selection. If the layer height falls outside the selected nozzle profile, you can still save the editable project for review. [See all fixes](https://github.com/OnQuill/Platewright-Studio/releases/tag/v3.2.2).
+
+Coming from 3.1.0? This update also includes [surface painting and color fitting](#color-tools), [printer profiles and tuning](#printer-setup), [comparisons and G-code export](#check-the-result) and [Shared Setups](#shared-setups).
 
 ## Your first conversion
 
@@ -143,19 +145,19 @@ Load spools in slot order where possible. A custom head assignment can switch Fl
 
 ## Download
 
-**[Get Platewright Studio 3.2.1 for Windows](https://github.com/OnQuill/Platewright-Studio/releases/download/v3.2.1/Platewright-Studio-Setup-3.2.1.exe)** · [Release notes and SHA-256 checksum](https://github.com/OnQuill/Platewright-Studio/releases/tag/v3.2.1) · [Latest release](https://github.com/OnQuill/Platewright-Studio/releases/latest)
+**[Get Platewright Studio 3.2.2 for Windows](https://github.com/OnQuill/Platewright-Studio/releases/download/v3.2.2/Platewright-Studio-Setup-3.2.2.exe)** · [Release notes and SHA-256 checksum](https://github.com/OnQuill/Platewright-Studio/releases/tag/v3.2.2) · [Latest release](https://github.com/OnQuill/Platewright-Studio/releases/latest)
 
 - **New install or portable copy** — Run the installer for your Windows account. No administrator rights are required. The app uses Microsoft Edge WebView2 and your [installed slicer](#works-with). It was tested on Windows 11. Windows 10 remains untested.
-- **Installed 3.1.0** — Accept the update in the sidebar when offered, or open **Preferences → Updates → Check now**, then choose **Update now**. The updater checks the installer’s size and SHA-256 before installation. Older builds without the updater can use the installer above.
+- **Updating from 3.1.0 or 3.2.1** — Choose **Update** in the sidebar when it appears. Automatic checks can be up to 20 hours apart. To check immediately, open **Preferences → Updates → Check now**, then choose **Update now**. The updater verifies the installer’s size and SHA-256 before installation. Older builds without the updater can use the installer above.
 - **Windows warnings** — The installer is unsigned. Windows may warn about an unknown publisher, and Smart App Control may block it.
 - **Privacy** — Conversion and slicing run locally. Automatic update checks and Shared Setups lookup contact GitHub. You can turn each off in **Preferences**. Downloading the catalog doesn’t send GitHub your model or its fingerprint.
 - **Uninstall** — Use **Installed apps** in Windows Settings. You can keep your library and preferences.
 
 ## How it has been tested
 
-On Windows 11 with Flash Studio 1.7.24 and Snapmaker Orca 2.4.2, two multicolor runs covered **14 projects, 40 conversions, 42 plate slices and 4,976 layers**, including retries. All originals retained their checksums. The 38 exported G-code files matched the verified toolpaths. Four results blocked export pending review.
+On Windows 11, **26 projects** were tested on both the Creator 5 Pro and Snapmaker U1 using Flash Studio 1.7.24 and Snapmaker Orca 2.4.2. The 52 conversions covered 68 plates and 23,543 layers, including projects that needed settings adjusted before slicing. All originals retained their checksums. The 61 exported G-code files matched the verified toolpaths. Five conversions stayed editable with direct export blocked for review.
 
-Another 615 Python tests and six JavaScript tests passed. The JavaScript tests used a simulated desktop connection. These runs included no physical prints.
+The 3.2.2 build passed 688 Python tests and 22 JavaScript tests. These checks covered software and slicer output. They included no physical prints.
 
 ## Ideas and feedback
 
