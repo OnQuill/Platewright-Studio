@@ -7,173 +7,163 @@
 <p align="center"><b>Made for their printer. Ready for yours.</b></p>
 
 <p align="center">
-  A Windows app that converts editable 3MF projects from Bambu Studio, OrcaSlicer and PrusaSlicer<br>
-  for the Snapmaker U1 and the Flashforge Creator 5, AD5X and Adventurer 5M printers.
+  Open an editable 3MF from MakerWorld, choose your printer and see how it slices.<br>
+  Save a project for your slicer or export the verified G-code for each plate.
 </p>
 
 <p align="center">
-  <a href="#what-it-does">Features</a> ·
-  <a href="#works-with">Works with</a> ·
-  <a href="#what-carries-over">What carries over</a> ·
-  <a href="#download">Download</a> ·
-  <a href="#ideas-and-feedback">Ideas and feedback</a>
+  <strong><a href="https://github.com/OnQuill/Platewright-Studio/releases/download/v3.2.1/Platewright-Studio-Setup-3.2.1.exe">Download 3.2.1 for Windows</a></strong> ·
+  <a href="https://github.com/OnQuill/Platewright-Studio/releases/tag/v3.2.1">Release notes</a> ·
+  <a href="#works-with">Supported printers</a> ·
+  <a href="#download">Install or update</a> ·
+  <a href="#ideas-and-feedback">Get help</a>
 </p>
 
-![The Platewright Studio Workbench with a model prepared for the Flashforge Creator 5 Pro](docs/images/workbench.png)
+![Platewright Studio 3.2.1 Workbench showing a four-color Bambu Studio vase prepared for the Flashforge Creator 5 Pro](docs/images/workbench-3.2.1.jpg)
 
-> [!NOTE]
-> **Platewright Studio is free.** [Download the installer](https://github.com/OnQuill/Platewright-Studio/releases/latest) from the Releases page. It is new, and it has not yet been tested on other people's PCs or printers, so [ideas and problem reports](#ideas-and-feedback) are very welcome.
+**Platewright Studio is free.** Conversion and slicing run on your PC. For the four-color vase above, Flash Studio produced 370 layers for the Creator 5 Pro. All 11 checks passed.
 
-## Why it exists
+**New since 3.1.0** — Go straight to 3.2.1 for [surface painting and color fitting](#color-tools), [printer profiles and tuning](#printer-setup), [comparisons and G-code export](#check-the-result) and [Shared Setups](#shared-setups).
 
-Most multicolor projects you can download were set up for a Bambu printer. To print one on a Snapmaker or a Flashforge, you set it up again by hand: your printer, your nozzle, your spools, the speeds your machine can manage. Then you slice it and find out what you missed.
+## Your first conversion
 
-Platewright Studio does that setup for you. Open the project you downloaded, pick your printer, and save a project your own slicer opens. The colors, supports and settings come along. Before it saves, it runs your printer's own slicer on the result, so you know the file slices.
+1. Install [the slicer for your printer](#works-with) and [Platewright Studio](#download). Drop an editable `.3mf` into **Convert**.
+2. Choose your printer and nozzle. Check **Filaments to load** against your spools. Use **Workbench** to inspect the model, choose a plate or change head assignments.
+3. Leave **Test slice before saving** on and select **Convert & save…**. Your destination slicer checks the converted project. Review any warnings before you print.
+4. Save a new editable 3MF and open it **as a project** in your slicer. Each saved conversion includes a searchable HTML report and a JSON copy. Your original stays intact.
 
-## What it does
+![Snapmaker U1 result showing ten passed checks, 370 layers, 38.35 grams and filament use by head](docs/images/result-3.2.1.jpg)
 
-| Feature | What you get |
-|---|---|
-| **One-step convert** | Drop a 3MF, choose your printer and nozzle, and save. Supports, walls, infill, speeds, materials and painted colors come along. |
-| **Proven by a test slice** | Your printer's own slicer slices the result before you save. You get print time, filament, cost and layer count, with every check listed as passed, needs review or not measured. |
-| **Color that carries over** | Each spool gets its head or feeder. Mixed shades are rebuilt from your spools: one tested model prints 31 colors from 4 spools. |
-| **Workbench** | Orbit the 3D model, pick plates, remap heads, and play the sliced layers back, colored by filament or by feature. |
-| **Every setting explained** | Kept, translated, adjusted, printer default or not applied. A searchable report gives the reason for each value. |
-| **Safe speed and flow** | Speed, acceleration and flow are limited to what your printer's profile allows. Slower settings from the author are kept. |
-| **Fits your bed** | A model the author sank below the bed is trimmed at the bed plane, and a purge tower that does not fit is moved to free space. |
-| **Compare printers** | Run one project on two printer and nozzle combinations, then compare the print time and the filament. |
-| **Batch queue** | Prepare many projects for many printers in one go, test slice each one, then save all the results together. |
-| **Library and intake** | Recent projects with pictures, every saved export, and a watched folder that picks up your new downloads. |
-| **Spool rack** | Keep material, color, grams and price for each slot. See what a print takes from every spool and what runs short. |
-| **More colors than slots** | On the AD5X, plan spool changes for banded colors. Each pause is scheduled and tested before the project is saved. |
+*For this three-spool vase, Snapmaker Orca estimated 2 h 51 min and 38.35 g. The result breaks that total down by spool.*
 
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <img src="docs/images/layers.png" alt="Layer playback showing layer 150 of 370"><br>
-      <b>Layer playback.</b> Step through the sliced layers and see which spool prints what.
-    </td>
-    <td width="50%" valign="top">
-      <img src="docs/images/result.png" alt="Result card: project saved, 2 hours 16 minutes, 29.57 grams, 370 layers, 11 checks passed"><br>
-      <b>Test slice result.</b> Print time, filament and layers from your slicer, with the checks it passed.
-    </td>
-  </tr>
-</table>
+## Color tools
 
-It also has:
+### Paint by surface
 
-- A window that stays usable while a conversion runs, with a timer and a Cancel button
-- A finish alert when a conversion ends while you are in another window
-- An option to open your slicer as soon as a project is saved
-- A right-click **Convert with Platewright Studio** entry for 3MF files in Explorer
-- A browser companion for Chrome and Edge that opens a finished 3MF download
-- An HTML report and a JSON copy beside every saved project
-- Plain-language error messages with a log you can copy
-- Rebuilding of projects made by an earlier version, from the Library
-- Light and dark themes that follow Windows, and keyboard shortcuts
+Open **Paint by surface…** under the project preview. Click a raised letter, a face or a separate part in 3D, or pick it from the region list. Adjust the edge angle to find smaller details. Paint a single copy, replace one color across all plates or add a spool using an existing material. Undo an edit or save a new painted project with updated previews.
+
+![Ember vase with two regions painted navy, six spool colors and the edge-angle control](docs/images/paint-3.2.1.jpg)
+
+Painting requires an editable Bambu Studio project with up to 600,000 triangles, 40 MiB of uncompressed model XML and 16 spools. Smooth curves can have too few edges to separate details.
+
+### Six colors, four heads
+
+**Fit the colors…** weighs how much surface each shade covers and how different the replacement will look. Preview each change in 3D. Choose a compatible substitute, use your loaded spool rack or, on supported printers, alternate layers of two spools to approximate a shade. Check small details and sloping surfaces before accepting a blend.
+
+![Fit the colors preview for six colors on four heads, showing ivory and red substitutions and their surface coverage](docs/images/fit-colors-3.2.1.jpg)
+
+*On this vase, ivory covers 7% of the surface. The preview shows what you give up by printing that band in yellow. You can change either substitution before applying it.*
+
+If the colors are spread across plates, **Change scope** lets you convert an eligible plate on its own. For whole-layer bands on the AD5X, **Plan spool changes…** can keep the colors by scheduling manual reloads. The saved `.spool-changes.html` guide shows starting spools, channels, layers and heights on your phone. When the slicer times every pause, enter a start time and tick off changes to update the remaining clock times.
+
+## Printer setup
+
+| What you want to do | Where to start |
+| --- | --- |
+| Fit a smaller bed | **Re-plate for this bed…** previews a new layout. Plates that fit stay in place. Whole parts move to additional plates without rotation, scaling or cutting. Each new plate gets its own test slice. |
+| Use your calibration | **Print and material profiles** lets you choose stock or personal presets by material and see the flow limit. The project keeps its layer height and explicit print edits. |
+| Change one setting | In **Settings**, open an eligible row, choose **Use this value**, then **Reslice with your values**. Compare the result with the original conversion or remove the override. |
+| Save time, filament or cost | **Tune for this printer** can try a leaner prime tower, flushing into infill or the cheapest compatible infill spool. Each option starts off. A separate test slice has to pass and show a saving for the change to stick. |
+| Check your supply | **Spool rack** tracks material, color, grams and price per kilogram. See cost and remaining filament by spool. **Match loaded spools** can suggest Creator head assignments. |
+
+The printer’s machine profile caps speed, acceleration and jerk. An explicit project speed can exceed the print preset’s default. The material preset caps automatic flow. **You can exceed that limit with a manual override.** Platewright checks entered temperatures, limits retraction and return speeds, and checks motion commands in the sliced layers. Those checks have limited coverage of startup routines, wipes and purge towers.
+
+## Check the result
+
+**Versus the original** compares time and filament using saved source estimates or a local slice of the original project when possible. The card tells you which estimates it used and flags adjustments or partial coverage. Save or copy the picture. To skip the extra slice, use **Preferences → After a test slice**.
 
 <details>
-<summary><b>See everything on one page</b></summary>
-<br>
+<summary><b>See a comparison that still needs review</b></summary>
 
-![Feature overview of Platewright Studio](docs/images/features.png)
+![A Flashforge Creator 5 Pro project compared with the Snapmaker U1, with settings flagged for review](docs/images/comparison-3.2.1.jpg)
+
+Snapmaker Orca adjusted three settings to estimate the original print. The converted project also has author edits to review, so the app offers an editable draft.
 
 </details>
 
-## Works with
+In **Workbench → Layers**, step through the actual toolpaths by filament or feature. In **Report**, inspect the checks for each plate. If the slicer changes independent support layers or reports too little space between objects, you can review the issue and retest with independent support layers disabled or with all plates printing by layer.
 
-**Opens editable projects from**
+<details>
+<summary><b>See layer 185 of the four-color vase</b></summary>
 
-| Slicer | Notes |
-|---|---|
-| Bambu Studio | Including projects with mixed colors |
-| OrcaSlicer | |
-| PrusaSlicer 2.x | Single-bed filament projects |
-| Snapmaker Orca | |
-| Flash Studio | |
+![Flash Studio toolpaths at 37 mm showing the purge tower and three colors along the vase wall](docs/images/layers-3.2.1.jpg)
 
-A plain 3MF model with solid material or face colors opens too, though it has no slicer settings to carry over.
+</details>
 
-**Saves projects for**
+**Save print file…** exports the exact G-code from a verified slice, one file per plate. Platewright rechecks the source, project and toolpaths before saving. Resolve pending edits and blocking reviews first. If the files changed or the test session expired, slice again.
 
-| Printer | Opens in |
-|---|---|
-| Snapmaker U1 | Snapmaker Orca |
-| Flashforge Creator 5 Pro | Flash Studio |
-| Flashforge Creator 5 | Flash Studio |
-| Flashforge AD5X | Flash Studio |
-| Flashforge Adventurer 5M | Flash Studio |
-| Flashforge Adventurer 5M Pro | Flash Studio |
-
-The printer and nozzle menus are filled from the profiles of the slicer you have installed, so the nozzle sizes on offer are the ones your slicer supports.
+> [!IMPORTANT]
+> A successful slice confirms that the slicer produced toolpaths. Check the printer, nozzle, materials, support branches, pause locations and appearance of mixed shades before relying on a physical print.
 
 ## What carries over
 
-Platewright Studio carries compatible settings for supports, speeds, layer heights, walls, infill and materials. It keeps mesh painting, transforms, modifiers, and overrides set on single objects, parts or height ranges. Your printer's own profile supplies the machine limits and the startup commands.
+Platewright transfers compatible supports, layer heights, walls, infill, speeds, materials, mesh painting, static color mixes, transforms, modifiers and local overrides. It can trim geometry below the bed plane and move a purge tower to free space. The destination profile supplies machine limits and startup commands.
 
-Some things it cannot convert, and it says so instead of guessing:
+Search **Settings** by a slicer label such as **Small perimeters** or a key such as `outer_wall_speed`. Each row explains what was kept, translated, adjusted, taken from a printer default or left out. **Not applied** includes inactive options, hardware-specific controls and metadata. **No verified translation** means Platewright couldn’t establish that the destination setting has the same meaning. Check author edits and **Local overrides** for decisions that affect a particular plate, part, object or height range.
 
-- **Sliced-only files.** A file that holds only G-code has no project to convert.
-- **Texture maps and blended face colors.** These need another source file or manual work.
-- **Some mixed-color encodings.** A project that uses Bambu's variable-thickness mixed layers is declined with an explanation.
+<details>
+<summary><b>See the report for the Creator 5 Pro</b></summary>
 
-Anything that needs your decision is listed for review on the result screen and at the top of the saved report.
+![Verified Creator 5 Pro conversion report with 561 tracked settings, temperature checks, head assignments and print-file export](docs/images/report-3.2.1.jpg)
 
-> [!IMPORTANT]
-> A passing test slice confirms that your slicer produced toolpaths for the project. Print quality, and how mixed colors look, still take a real print to judge.
+The report also lets you export a process preset and share an eligible setup.
 
-## How it has been tested
+</details>
 
-These results are from the developer's PC, with Snapmaker Orca 2.4.2 and Flash Studio 1.7.23:
+## Shared Setups
 
-- **Every installed profile.** The bundled sample was converted and test sliced with all 24 printer and nozzle profiles. Every one passed every check.
-- **A 31-color model.** It uses four spools and 27 mixed shades. It sliced to 146 layers on the Snapmaker U1, the Creator 5 Pro and the AD5X.
-- **A 30-color model with a purge tower.** With the tower moved to fit, it sliced to 873 layers on the U1 and the Creator 5 Pro. All 12,528 sampled paint points in the two outputs matched the source.
-- **Spool changes on the AD5X.** A six-color striped project was planned, converted and sliced, and the slice confirmed the two planned pauses.
-- **Automated tests.** Version 3.1.0 passes 316 of them.
+**Shared setups…** looks for the same model and printer in the [community catalog](recipes/). Platewright downloads the list and matches it locally, showing setups marked as printed first. **Use this setup** can restore color choices, head assignments and re-plating. You can undo it. Suggested tunings stay off until you enable them, and you run your own conversion.
 
-It has not yet been tested on other people's PCs or printers. That is what the first release is for.
+Choose **Share this setup…** on a verified, whole-project result. Personal presets, manual overrides, selected material profiles, rack-specific fits, reload plans and pending reviews can prevent sharing. Review the exact contents, save a `.platewright-recipe.json` file for a friend or open the [GitHub submission form](https://github.com/OnQuill/Platewright-Studio/issues/new?template=recipe.yml). The recipe can include the project title, public IDs, a shape fingerprint, printer details, settings, measurements and optional notes. It excludes the mesh. **Submitted issues are public.** Setups appear in the catalog after review.
 
-## Good to know
+## Works with
 
-- **Flash Studio may change your materials after it signs in.** Flash Studio 1.7.23 signs in a few seconds after it starts. If a project is already open by then, it replaces the project's spool materials with a stock preset. The colors and the head of each slot stay. Check the material of each slot before you slice.
-- **Custom head arrangements on the Creator 5 and Creator 5 Pro.** Spools in slot order (slot 1 on head 1, and so on) open cleanly. If you move a spool to a different head, Flash Studio can report that a nozzle cannot print the material. The conversion report tells you when this applies.
+| Destination | Install separately |
+| --- | --- |
+| Snapmaker U1 | Snapmaker Orca |
+| Flashforge Creator 5 Pro, Creator 5, AD5X, Adventurer 5M and Adventurer 5M Pro | Flash Studio Desktop |
+| Other eligible non-Bambu printers | OrcaSlicer, then **Printer setup → Add a printer…** |
 
-## Requirements
+Printer and nozzle choices come from installed profiles. After a slicer update, choose **Preferences → Look again**. For an added OrcaSlicer printer, set how many spools it loads. Platewright test slices these projects and marks them as untested on hardware. Color substitutions are available. Blends and printer tuning are limited to dedicated profiles.
 
-- **Windows.** Developed and tested on Windows 11. Windows 10 should work but has not been tested yet.
-- **Microsoft Edge WebView2 Runtime.** Windows 11 includes it.
-- **Your printer's slicer, installed separately:** Snapmaker Orca for the Snapmaker U1, or Flash Studio for the Flashforge printers.
+**Inputs** include editable Bambu Studio, OrcaSlicer, Snapmaker Orca and Flash Studio projects, single-bed PrusaSlicer 2.x filament projects and single-document core 3MF models with solid material or face colors. A geometry-only model has no slicer settings to recover. G-code-only downloads, texture maps, interpolated face colors and unsupported mixes such as variable-thickness Bambu blends need a different source or manual work.
 
-Projects are converted and sliced on your own PC. Nothing is uploaded.
+<details>
+<summary><b>Creator 5 and Creator 5 Pro material and nozzle tips</b></summary>
+
+Load spools in slot order where possible. A custom head assignment can switch Flash Studio into manual mode and trigger a “right nozzle” material warning. Check the presets for each head, or try converting again in slot order. Flash Studio 1.7.23 can replace spool materials with stock presets after sign-in, so check each slot before slicing.
+
+</details>
+
+## Everyday tools
+
+- **Compare** two destination printers or nozzles. **Batch queue** tests multiple projects and destinations and lets you save the results together.
+- **Library** reopens projects, tracks exports and rebuilds older files with **Reconvert original**. **Folder intake** can watch completed downloads and optionally save conversions that pass its checks.
+- Open downloads from Chrome or Edge with the optional browser companion, or use **Convert with Platewright Studio** in Explorer. Use keyboard shortcuts, light and dark themes, finish alerts, cancellation and the option to open saved projects in your slicer.
 
 ## Download
 
-**[Download the latest installer](https://github.com/OnQuill/Platewright-Studio/releases/latest).** On that page, choose the file named `Platewright-Studio-Setup` followed by the version number. Platewright Studio is free.
+**[Get Platewright Studio 3.2.1 for Windows](https://github.com/OnQuill/Platewright-Studio/releases/download/v3.2.1/Platewright-Studio-Setup-3.2.1.exe)** · [Release notes and SHA-256 checksum](https://github.com/OnQuill/Platewright-Studio/releases/tag/v3.2.1) · [Latest release](https://github.com/OnQuill/Platewright-Studio/releases/latest)
 
-1. Run the installer. It installs for your Windows account only and does not ask for administrator rights.
-2. Windows may show a blue **Windows protected your PC** window, because the installer is not code-signed yet. Choose **More info**, then **Run anyway**.
-3. Open **Platewright Studio** from the Start menu.
+- **New install or portable copy** — Run the installer for your Windows account. No administrator rights are required. The app uses Microsoft Edge WebView2 and your [installed slicer](#works-with). It was tested on Windows 11. Windows 10 remains untested.
+- **Installed 3.1.0** — Accept the update in the sidebar when offered, or open **Preferences → Updates → Check now**, then choose **Update now**. The updater checks the installer’s size and SHA-256 before installation. Older builds without the updater can use the installer above.
+- **Windows warnings** — The installer is unsigned. Windows may warn about an unknown publisher, and Smart App Control may block it.
+- **Privacy** — Conversion and slicing run locally. Automatic update checks and Shared Setups lookup contact GitHub. You can turn each off in **Preferences**. Downloading the catalog doesn’t send GitHub your model or its fingerprint.
+- **Uninstall** — Use **Installed apps** in Windows Settings. You can keep your library and preferences.
 
-- **Updates.** Once a day Platewright Studio asks this project's Releases page whether a newer version exists, and offers it in the sidebar. Nothing is downloaded or installed until you choose **Update now**. The check sends nothing about you, your PC or your projects, and you can turn it off in Preferences.
-- **Removing it.** Use **Installed apps** in Windows Settings. Your library and settings are kept unless you tick the box to remove them. Your 3MF files are never touched.
-- **Smart App Control.** A PC with Windows Smart App Control turned on blocks installers that are not code-signed, and this one is not yet.
+## How it has been tested
 
-To hear about new versions, choose **Watch → Custom → Releases** at the top of this page.
+On Windows 11 with Flash Studio 1.7.24 and Snapmaker Orca 2.4.2, two multicolor runs covered **14 projects, 40 conversions, 42 plate slices and 4,976 layers**, including retries. All originals retained their checksums. The 38 exported G-code files matched the verified toolpaths. Four results blocked export pending review.
+
+Another 615 Python tests and six JavaScript tests passed. The JavaScript tests used a simulated desktop connection. These runs included no physical prints.
 
 ## Ideas and feedback
 
-This is the best time to say what you want from it. Useful things to tell us:
-
-- A printer or slicer you want supported
-- A project that you could not get to print on your machine, and where it went wrong
-- Anything on this page that is confusing or looks missing
-
-[Open an issue](https://github.com/OnQuill/Platewright-Studio/issues/new/choose) to send an idea or report a problem. A rough idea is fine.
+[Report a problem or suggest a feature](https://github.com/OnQuill/Platewright-Studio/issues/new/choose). Include your printer, nozzle, slicer version and the step where you got stuck. Remove personal information before posting. For release notifications, choose **Watch → Custom → Releases** on GitHub.
 
 ## About
 
-Platewright Studio is made by OnQuill LLC. The source code is not published at this time; this repository holds the product page, the downloads and the issue tracker.
+Platewright Studio is made by OnQuill LLC. This repository hosts downloads, documentation, shared setups and the issue tracker. The source code is private.
 
 Platewright Studio is an independent tool. It is not affiliated with or endorsed by Bambu Lab, Snapmaker, Flashforge, Prusa Research or the OrcaSlicer project. Product names belong to their owners.
 

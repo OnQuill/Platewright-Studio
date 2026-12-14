@@ -1,0 +1,34 @@
+name: Share a setup (recipe)
+description: Publish a setup that worked for a model on your printer, so the next person can use it with one click.
+title: "Recipe: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A recipe is the set of choices that made a conversion work in Platewright Studio: the printer and nozzle, where each color goes, whether the plates were rearranged, and what the test slice measured.
+
+        The easiest way to fill this in is from the app: convert a project, then press **Share this setup…** beside the result. It opens this form with the recipe already in the box below.
+
+        A recipe holds no name unless you typed one, no email, no file path and nothing about your PC. It does not hold the model either: only its title, its public design number where it has one, and a fingerprint of its shape. Everything on this page is public once you submit it.
+  - type: textarea
+    id: recipe
+    attributes:
+      label: Recipe
+      description: Filled in by Platewright Studio. To share a saved recipe file instead, open it in Notepad and paste its whole contents here.
+      render: json
+    validations:
+      required: true
+  - type: textarea
+    id: more
+    attributes:
+      label: Anything else worth knowing?
+      description: Optional. A photo of the print is welcome.
+    validations:
+      required: false
+  - type: checkboxes
+    id: agree
+    attributes:
+      label: Before you submit
+      options:
+        - label: I made this setup myself, and I understand it will be public and may be offered to other people inside Platewright Studio.
+          required: true
